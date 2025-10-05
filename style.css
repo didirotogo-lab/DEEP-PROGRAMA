@@ -1,0 +1,377 @@
+/* --- 1. المتغيرات والتنسيقات الأساسية --- */
+:root {
+    --bg-primary: #0A192F; /* أزرق داكن جداً (الخلفية الرئيسية) */
+    --bg-secondary: #112240; /* أزرق داكن ثانوي (خلفية الأقسام) */
+    --accent: #64FFDA; /* أزرق سماوي ساطع (اللون المميز) */
+    --text-light: #CCD6F6; /* نص فاتح وأساسي */
+    --text-muted: #8892B0; /* نص ثانوي / خافت */
+    --font-heading: 'Arial', sans-serif;
+    --font-body: 'Arial', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    direction: rtl;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--accent);
+    transition: color 0.3s ease;
+}
+
+/* --- 2. رأس الصفحة (Header) --- */
+.header {
+    background-color: rgba(10, 25, 47, 0.85); /* شفافية خفيفة */
+    backdrop-filter: blur(5px); /* تأثير ضبابي عصري */
+    padding: 0 50px;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed; /* تثبيت الهيدر */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
+}
+
+.header .logo a {
+    color: var(--accent);
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.header .nav-links ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.header .nav-links a {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.header .nav-links a:hover {
+    color: var(--accent);
+}
+
+.cta-link {
+    border: 1px solid var(--accent);
+    padding: 8px 15px;
+    border-radius: 4px;
+    color: var(--accent) !important;
+}
+
+.cta-link:hover {
+    background-color: rgba(100, 255, 218, 0.1); /* ظل خفيف باللون المميز */
+}
+
+
+/* --- 3. قسم Hero --- */
+.hero-section {
+    min-height: 100vh;
+    padding: 0 100px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding-top: 70px; /* لإزاحة المحتوى من تحت الهيدر الثابت */
+    text-align: right;
+}
+
+.greeting {
+    color: var(--accent);
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.hero-name {
+    font-size: 4rem;
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.hero-title {
+    font-size: 3rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.hero-bio {
+    max-width: 540px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.primary-button {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    padding: 15px 25px;
+    border-radius: 4px;
+    color: var(--accent);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.primary-button:hover {
+    background-color: rgba(100, 255, 218, 0.1);
+}
+
+/* --- 4. الأقسام العامة (About, Skills, Contact) --- */
+.section {
+    padding: 100px 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: right;
+}
+
+.section-heading {
+    font-size: 2.5rem;
+    color: var(--text-light);
+    margin-bottom: 50px;
+    position: relative;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.section-heading::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--bg-secondary);
+}
+
+.section-heading::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 40%;
+    height: 1px;
+    background-color: var(--accent);
+}
+
+/* --- 5. قسم المهارات (Skills) --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 أعمدة في التصميم الكبير */
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.skill-card {
+    background-color: var(--bg-secondary);
+    padding: 20px;
+    border-radius: 4px;
+    color: var(--accent);
+    font-size: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: right;
+    font-weight: bold;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px -10px rgba(100, 255, 219, 0.589);
+}
+
+
+/* --- 6. القسم السفلي (Footer) --- */
+.main-footer {
+    background-color: var(--bg-primary);
+    color: var(--text-muted);
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.8rem;
+    border-top: 1px solid var(--bg-secondary);
+}
+/* --- تنسيقات قسم المشاريع (Projects) --- */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 3 أعمدة أو أكثر */
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.project-card {
+    background-color: var(--bg-secondary);
+    padding: 30px;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%; /* لضمان تساوي ارتفاع البطاقات في الصف */
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px -10px rgba(100, 255, 219, 0.74);
+}
+
+.project-title {
+    color: var(--accent);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.project-description {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 20px;
+    flex-grow: 1; /* لتمديد الوصف ودفع الروابط إلى الأسفل */
+}
+
+.project-tech {
+    margin-bottom: 20px;
+}
+
+.project-tech span {
+    display: inline-block;
+    background-color: rgba(100, 255, 218, 0.1); /* خلفية خفيفة للتقنية */
+    color: var(--accent);
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin-left: 10px;
+}
+
+.project-links a {
+    color: var(--text-light);
+    margin-left: 20px;
+    font-size: 0.9rem;
+    text-decoration: underline;
+}
+
+.project-links a:hover {
+    color: var(--accent);
+}
+/* --- تنسيقات قسم يوتيوب (YouTube Section) --- */
+.youtube-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.video-card {
+    display: block;
+    background-color: var(--bg-secondary);
+    border-radius: 8px;
+    overflow: hidden;
+    color: var(--text-light);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px -1px rgba(100, 255, 219, 0.74);
+}
+
+.thumbnail-placeholder {
+    width: 100%;
+    height: 180px; /* ارتفاع وهمي للصورة المصغرة للفيديو */
+    background-color: #333; /* لون داكن يمثل صورة Thumbnail */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.play-icon {
+    font-size: 3rem;
+    color: var(--accent);
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.video-card:hover .play-icon {
+    opacity: 1; /* إظهار أيقونة التشغيل عند المرور بالماوس */
+}
+
+.video-title {
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--text-light);
+    margin: 0;
+    text-align: right;
+}
+
+/* --- تحديث التجاوب لقسم يوتيوب --- */
+@media (max-width: 768px) {
+    .youtube-grid {
+        grid-template-columns: 1fr; /* عمود واحد على الشاشات الصغيرة */
+    }
+}
+/* --- تحديث التجاوب لقسم المشاريع --- */
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr; /* عمود واحد على الشاشات الصغيرة */
+    }
+}
+
+/* --- 7. التجاوب (Media Queries) --- */
+@media (max-width: 1080px) {
+    .section, .hero-section {
+        padding: 80px 50px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 0 25px;
+    }
+
+    .hero-name {
+        font-size: 3rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .section, .hero-section {
+        padding: 60px 25px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr); /* عمودين للهواتف العريضة والأجهزة اللوحية */
+    }
+
+    .header .nav-links {
+        display: none; /* إخفاء الروابط على الهواتف الصغيرة - يُفضل هنا استخدام زر قائمة (Hamburger) */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-name {
+        font-size: 2.5rem;
+    }
+
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr; /* عمود واحد للهواتف الذكية */
+    }
+}
